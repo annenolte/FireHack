@@ -1,0 +1,14 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# frontend
+node_modules/
+.next/
+out/
+
+# call transcripts contain real conversations
+call_logs/
