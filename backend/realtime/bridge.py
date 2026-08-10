@@ -17,7 +17,7 @@ from backend.realtime import prompts, tools
 from backend.research import brief
 from backend.realtime.session import RealtimeSession
 
-log = logging.getLogger("kiru.bridge")
+log = logging.getLogger("akira.bridge")
 
 # G.711 mu-law at 8kHz: 8 bytes per millisecond of audio.
 BYTES_PER_MS = 8
@@ -235,12 +235,12 @@ async def _openai_to_twilio(
 
         elif kind == "response.output_audio_transcript.done":
             text = event.get("transcript", "")
-            log.info("kiru said: %s", text)
+            log.info("akira said: %s", text)
             call.log("agent_said", text=text)
 
         elif kind == "input_audio_buffer.committed":
             # Reserve the rep's place in the transcript NOW. Transcription completes
-            # asynchronously and often lands after kiru has already replied, which
+            # asynchronously and often lands after akira has already replied, which
             # renders their line below the answer to it.
             call.publish("rep_pending", item_id=event.get("item_id", ""))
 

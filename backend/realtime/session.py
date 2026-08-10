@@ -13,7 +13,7 @@ import websockets
 from backend import config
 from backend.realtime import tools
 
-log = logging.getLogger("kiru.realtime")
+log = logging.getLogger("akira.realtime")
 
 REALTIME_URL = "wss://api.openai.com/v1/realtime"
 

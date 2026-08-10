@@ -1,4 +1,4 @@
-# kiru
+# Akira
 
 AI phone agent that calls companies and negotiates on your behalf. See `CLAUDE.md` for
 architecture and `BUILD_STAGES.md` for the staged build plan.
@@ -21,7 +21,7 @@ architecture and `BUILD_STAGES.md` for the staged build plan.
 
 ### Calling by goal alone
 
-`POST /calls` with just a goal. kiru researches which company to call and looks up their
+`POST /calls` with just a goal. akira researches which company to call and looks up their
 number, then dials.
 
 ```bash

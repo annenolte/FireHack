@@ -1,7 +1,7 @@
-# kiru
+# Akira
 
 An AI phone agent that calls companies and negotiates on the user's behalf (lower a bill,
-waive a fee, cancel a service). The user states a goal, kiru researches the company, places
+waive a fee, cancel a service). The user states a goal, akira researches the company, places
 a real outbound call, negotiates live with a human rep, and produces a post-call breakdown.
 
 Hackathon project. Optimize for a working live demo over architectural purity.
@@ -91,7 +91,7 @@ people off or waits too long.
 |---|---|
 | `session.created` | Send our `session.update`, then `response.create` to speak first |
 | `response.output_audio.delta` | Base64 audio chunk. Forward to Twilio immediately. |
-| `response.output_audio_transcript.delta` | What kiru is saying. Push to dashboard. |
+| `response.output_audio_transcript.delta` | What akira is saying. Push to dashboard. |
 | `conversation.item.input_audio_transcription.completed` | What the rep said. Push to dashboard. |
 | `input_audio_buffer.speech_started` | Rep interrupted. Barge-in handling (see below). |
 | `response.done` | Check `response.output[0].type == "function_call"` for tool calls. |
@@ -125,7 +125,7 @@ Inbound frames from Twilio are JSON with an `event` field: `connected`, `start`,
 
 ### Barge-in is the single most demo-critical piece
 
-Twilio buffers audio we send it. When the rep starts talking over kiru, three things must
+Twilio buffers audio we send it. When the rep starts talking over akira, three things must
 happen in this order:
 
 1. Send `{"event": "clear", "streamSid": sid}` to Twilio so it drops buffered audio.

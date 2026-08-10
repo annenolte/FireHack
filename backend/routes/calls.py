@@ -10,7 +10,7 @@ from twilio.rest import Client
 from backend import config, state
 from backend.research import brief
 
-log = logging.getLogger("kiru.calls")
+log = logging.getLogger("akira.calls")
 router = APIRouter()
 
 _client: Client | None = None
@@ -24,7 +24,7 @@ def twilio_client() -> Client:
 
 
 class CreateCallRequest(BaseModel):
-    # Omit `to` and kiru researches which company to call and looks up their number.
+    # Omit `to` and akira researches which company to call and looks up their number.
     to: str = ""
     goal: str = ""
     # "say"  static TwiML, no stream            (Stage 1)
@@ -138,7 +138,7 @@ async def twiml_voice(request: Request):
         session.log("twiml_fetched", mode=mode)
 
     if mode == "say":
-        xml = "<Response><Say>Testing. This is a kiru connectivity check.</Say></Response>"
+        xml = "<Response><Say>Testing. This is a akira connectivity check.</Say></Response>"
     else:
         # Custom parameters are how the socket ties back to our call record. Far more
         # reliable than parsing a query string off the websocket URL.
@@ -162,7 +162,7 @@ async def twiml_voice(request: Request):
 async def twiml_test_ivr():
     """A phone menu we own, for testing Stage 6 without calling a real company.
 
-    Point the Twilio number's voice webhook here, then have kiru dial it. Whatever
+    Point the Twilio number's voice webhook here, then have akira dial it. Whatever
     digit it presses comes back to /twiml/test-ivr-result, which is machine proof that
     the synthesized tones were actually detected as DTMF.
     """

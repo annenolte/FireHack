@@ -16,7 +16,7 @@ from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from backend import state
 from backend.realtime import bridge
 
-log = logging.getLogger("kiru.twilio_ws")
+log = logging.getLogger("akira.twilio_ws")
 router = APIRouter()
 
 

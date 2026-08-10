@@ -11,7 +11,7 @@ from pathlib import Path
 
 from backend import state
 
-log = logging.getLogger("kiru.transcript")
+log = logging.getLogger("akira.transcript")
 
 LOG_DIR = Path(__file__).resolve().parent.parent / "call_logs"
 MASTER = LOG_DIR / "all_calls.md"
@@ -43,7 +43,7 @@ def render(call: state.CallSession) -> str:
         lines.append("_No speech recorded._")
     else:
         for event in spoken:
-            who = "kiru" if event["kind"] == "agent_said" else "them"
+            who = "Akira" if event["kind"] == "agent_said" else "them"
             lines.append(f"**{who}** ({event['t']:.1f}s): {event['text'].strip()}")
             lines.append("")
 
@@ -86,7 +86,7 @@ def write(call: state.CallSession) -> Path | None:
         path.write_text(body)
 
         if not MASTER.exists():
-            MASTER.write_text("# kiru call log\n\nEvery call, newest appended at the end.\n\n---\n\n")
+            MASTER.write_text("# Akira call log\n\nEvery call, newest appended at the end.\n\n---\n\n")
         with MASTER.open("a") as handle:
             handle.write(body)
 

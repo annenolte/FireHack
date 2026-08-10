@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "kiru",
+  title: "Akira",
   description: "AI phone agent that negotiates on your behalf",
 };
 

@@ -12,7 +12,7 @@ from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 from backend import state
 
-log = logging.getLogger("kiru.dashboard")
+log = logging.getLogger("akira.dashboard")
 router = APIRouter()
 
 # Deep enough to ride out a slow browser, shallow enough that a dead one is noticed.

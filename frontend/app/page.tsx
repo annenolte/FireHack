@@ -28,7 +28,7 @@ export default function Home() {
     <main className="min-h-screen bg-neutral-950 text-neutral-100 flex items-center justify-center p-6">
       <form onSubmit={launch} className="w-full max-w-lg space-y-6">
         <div>
-          <h1 className="text-4xl font-semibold tracking-tight">kiru</h1>
+          <h1 className="text-4xl font-semibold tracking-tight">Akira</h1>
           <p className="text-neutral-400 mt-1">
             Calls the company and negotiates on your behalf.
           </p>
@@ -47,7 +47,7 @@ export default function Home() {
         </label>
 
         <label className="block space-y-1.5">
-          <span className="text-sm text-neutral-400">What should kiru achieve?</span>
+          <span className="text-sm text-neutral-400">What should Akira achieve?</span>
           <textarea
             required
             rows={3}
@@ -75,7 +75,7 @@ export default function Home() {
         </button>
 
         <p className="text-xs text-neutral-600 text-center">
-          kiru identifies itself as an automated assistant on every call.
+          Akira identifies itself as an automated assistant on every call.
         </p>
       </form>
     </main>

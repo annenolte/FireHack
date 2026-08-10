@@ -1,4 +1,4 @@
-# kiru: staged build plan
+# akira: staged build plan
 
 Nine stages. Each one ends in something you can run and see working. Do not start a stage
 until the previous stage's acceptance test passes on a real phone call.
@@ -131,7 +131,7 @@ Connect the other direction. Forward inbound Twilio media into
 (`semantic_vad`) so the model decides when you have stopped talking.
 
 Also subscribe to transcript events and log them:
-- `response.output_audio_transcript.delta` for what kiru says
+- `response.output_audio_transcript.delta` for what akira says
 - `conversation.item.input_audio_transcription.completed` for what the other person says
 
 **Acceptance:** a genuine back-and-forth conversation over the phone with no manual
@@ -152,7 +152,7 @@ intervention, and both sides of the transcript appearing in your logs.
 **Time: 1.5 hr**
 
 This is the difference between a demo that feels real and one that feels broken. Twilio
-buffers everything you send it, so when the rep interrupts, kiru keeps talking into their ear
+buffers everything you send it, so when the rep interrupts, akira keeps talking into their ear
 for several seconds unless you handle it.
 
 On `input_audio_buffer.speech_started` from OpenAI:
@@ -172,7 +172,7 @@ For step 2 you need to know how much played. Two options:
 
 Start with byte counting. Upgrade to marks only if truncation is visibly wrong.
 
-**Acceptance:** interrupt kiru mid-sentence. It stops within roughly half a second, and its
+**Acceptance:** interrupt akira mid-sentence. It stops within roughly half a second, and its
 next reply acknowledges only what it actually said, not the part it was cut off from.
 
 **Trap:** skipping the truncate step is the subtle failure. Audio stops, so it looks fixed,
@@ -184,7 +184,7 @@ but the model believes it finished the sentence and the conversation quietly des
 
 **Time: 2 to 4 hr. This is the risky one.**
 
-Real companies answer with an IVR, not a human. "Press 1 for billing." kiru has to get
+Real companies answer with an IVR, not a human. "Press 1 for billing." akira has to get
 through it or the demo never reaches a person.
 
 **The constraint:** on a bidirectional `<Connect><Stream>`, the only frames you can send back
@@ -205,7 +205,7 @@ Three ways around it, in order of how I'd try them:
 Expose a `press_digits(digits)` tool so the model decides when to use it, rather than trying
 to detect menus with keyword matching.
 
-**Acceptance:** kiru reaches a human (or a hold queue) on a real IVR without you touching
+**Acceptance:** akira reaches a human (or a hold queue) on a real IVR without you touching
 anything.
 
 **Cut line:** if this is eating your time, demo against a number you control that answers
@@ -309,7 +309,7 @@ Responses API call. It does not need to be Realtime.
 
 ## Disclosure, not optional
 
-kiru's first turn must identify it as an automated assistant calling on behalf of the account
+akira's first turn must identify it as an automated assistant calling on behalf of the account
 holder. Several states require two-party consent for recording, judges will ask, and a prompt
 engineered to pass as human turns a good project into a liability. Build it in at Stage 3 so
 it is never an afterthought.

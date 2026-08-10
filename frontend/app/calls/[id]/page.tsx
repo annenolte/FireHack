@@ -4,15 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { subscribe, hangup, type CallEvent } from "@/lib/ws";
 
-type Turn = { speaker: "kiru" | "rep"; text: string; partial?: boolean; id?: string };
+type Turn = { speaker: "akira" | "rep"; text: string; partial?: boolean; id?: string };
 type ToolEntry = { t: number; label: string; detail: string; tone: "tool" | "barge" | "info" };
 
 const PHASES = ["opening", "midgame", "endgame"] as const;
 
-/** Index of the still-streaming kiru turn, or -1. */
+/** Index of the still-streaming akira turn, or -1. */
 function lastPartialIndex(turns: Turn[]): number {
   for (let i = turns.length - 1; i >= 0; i--) {
-    if (turns[i].speaker === "kiru" && turns[i].partial) return i;
+    if (turns[i].speaker === "akira" && turns[i].partial) return i;
   }
   return -1;
 }
@@ -40,12 +40,12 @@ export default function CallPage() {
           break;
 
         // The open partial is not always the last turn: the rep can start talking
-        // while kiru is still streaming, which puts a "them" bubble in between. Find
+        // while akira is still streaming, which puts a "them" bubble in between. Find
         // the partial by searching backwards, or the final text lands as a duplicate.
         case "agent_delta":
           setTurns((prev) => {
             const i = lastPartialIndex(prev);
-            if (i === -1) return [...prev, { speaker: "kiru", text: e.text ?? "", partial: true }];
+            if (i === -1) return [...prev, { speaker: "akira", text: e.text ?? "", partial: true }];
             const next = [...prev];
             next[i] = { ...next[i], text: next[i].text + (e.text ?? "") };
             return next;
@@ -55,9 +55,9 @@ export default function CallPage() {
         case "agent_said":
           setTurns((prev) => {
             const i = lastPartialIndex(prev);
-            if (i === -1) return [...prev, { speaker: "kiru", text: e.text ?? "" }];
+            if (i === -1) return [...prev, { speaker: "akira", text: e.text ?? "" }];
             const next = [...prev];
-            next[i] = { speaker: "kiru", text: e.text ?? "" };
+            next[i] = { speaker: "akira", text: e.text ?? "" };
             return next;
           });
           break;
@@ -135,7 +135,7 @@ export default function CallPage() {
       <div className="max-w-6xl mx-auto space-y-5">
         <header className="flex items-start justify-between gap-6">
           <div className="min-w-0">
-            <h1 className="text-2xl font-semibold tracking-tight">kiru</h1>
+            <h1 className="text-2xl font-semibold tracking-tight">Akira</h1>
             <p className="text-neutral-400 text-sm mt-0.5 truncate">{goal || "—"}</p>
           </div>
           <button
@@ -183,17 +183,17 @@ export default function CallPage() {
             {turns.map((turn, i) => (
               <div
                 key={i}
-                className={`flex ${turn.speaker === "kiru" ? "justify-start" : "justify-end"}`}
+                className={`flex ${turn.speaker === "akira" ? "justify-start" : "justify-end"}`}
               >
                 <div
                   className={`max-w-[80%] rounded-xl px-3.5 py-2 text-sm leading-relaxed ${
-                    turn.speaker === "kiru"
+                    turn.speaker === "akira"
                       ? "bg-neutral-800 text-neutral-100"
                       : "bg-blue-600/20 border border-blue-800/40 text-blue-100"
                   }`}
                 >
                   <div className="text-[10px] uppercase tracking-wide opacity-50 mb-0.5">
-                    {turn.speaker === "kiru" ? "kiru" : "them"}
+                    {turn.speaker === "akira" ? "Akira" : "them"}
                   </div>
                   {turn.text}
                   {turn.partial && <span className="animate-pulse">▌</span>}

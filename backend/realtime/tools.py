@@ -17,7 +17,7 @@ from fastapi import WebSocket
 from backend import state
 from backend.realtime import dtmf
 
-log = logging.getLogger("kiru.tools")
+log = logging.getLogger("akira.tools")
 
 
 @dataclass

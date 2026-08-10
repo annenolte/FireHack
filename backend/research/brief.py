@@ -13,7 +13,7 @@ import httpx
 
 from backend import config
 
-log = logging.getLogger("kiru.research")
+log = logging.getLogger("akira.research")
 
 # gpt-5-search-api is not supported on the Responses API; gpt-5 with the web_search
 # tool is. Verified against the live API.

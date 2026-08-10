@@ -1,4 +1,4 @@
-"""kiru backend. FastAPI app and route registration."""
+"""akira backend. FastAPI app and route registration."""
 
 import logging
 
@@ -15,7 +15,7 @@ logging.basicConfig(
 )
 logging.getLogger("websockets").setLevel(logging.INFO)
 
-app = FastAPI(title="kiru")
+app = FastAPI(title="Akira")
 
 app.add_middleware(
     CORSMiddleware,

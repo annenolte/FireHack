@@ -52,7 +52,7 @@ def opening_instructions(goal: str = "", research: str = "") -> str:
     if research:
         goal_line += f"\n\n{research}"
     return (
-        "You're kiru, calling a company on behalf of the account holder to sort "
+        "You're Akira, calling a company on behalf of the account holder to sort "
         "something out. You're friendly, direct, and you don't waste the rep's time.\n\n"
         f"{DISCLOSURE}\n\n"
         f"{STYLE}\n\n"

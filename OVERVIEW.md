@@ -1,7 +1,7 @@
-# kiru — project overview
+# Akira — project overview
 
 An AI phone agent that calls companies and negotiates on the user's behalf: lower a bill,
-waive a fee, cancel a service. The user states a goal, kiru places a real outbound call,
+waive a fee, cancel a service. The user states a goal, akira places a real outbound call,
 talks to a real human rep, and streams the whole thing to a live dashboard.
 
 Hackathon project. ~2,150 lines of hand-written code across a Python backend and a
@@ -11,7 +11,7 @@ Next.js frontend.
 
 ## The one-sentence pitch
 
-kiru is a relay: it sits between a live phone call and a speech-to-speech model, and
+akira is a relay: it sits between a live phone call and a speech-to-speech model, and
 forks everything interesting to a browser so you can watch the negotiation happen.
 
 ## Why it's technically interesting
@@ -19,10 +19,10 @@ forks everything interesting to a browser so you can watch the negotiation happe
 Three things are genuinely hard here, and all three are solved and verified on real calls:
 
 1. **Barge-in.** Twilio buffers audio you send it. When the rep interrupts, a naive agent
-   keeps talking into their ear for seconds. kiru clears the buffer *and* tells the model
+   keeps talking into their ear for seconds. akira clears the buffer *and* tells the model
    how much of its sentence was actually heard, so the conversation doesn't silently drift.
 2. **Phone-tree navigation.** On a bidirectional Twilio stream there is no "press a key"
-   API. kiru synthesizes the actual DTMF dual-tone signal from scratch, mu-law encodes it,
+   API. akira synthesizes the actual DTMF dual-tone signal from scratch, mu-law encodes it,
    and sends it as ordinary audio.
 3. **Watching a speech-to-speech model think.** There's no visible reasoning step in
    speech-to-speech. The tool-call stream *is* the reasoning display.
@@ -124,7 +124,7 @@ call_logs/              Auto-written markdown transcripts, one per call
 
 When `input_audio_buffer.speech_started` fires, three things happen **in this order**:
 
-1. Send `{"event": "clear", "streamSid": sid}` — Twilio drops its buffered audio, so kiru
+1. Send `{"event": "clear", "streamSid": sid}` — Twilio drops its buffered audio, so akira
    stops talking into the rep's ear.
 2. Send `conversation.item.truncate` with `audio_end_ms` set to how much audio *actually
    played*. Skipping this is the subtle failure: audio stops so it looks fixed, but the
@@ -150,7 +150,7 @@ The constraint: on a bidirectional `<Connect><Stream>`, the only frames you may 
 to Twilio are `media`, `mark`, and `clear`. There is no outbound DTMF event. You cannot ask
 Twilio to press a key.
 
-So kiru generates the tone itself — two summed sine waves (a row frequency and a column
+So akira generates the tone itself — two summed sine waves (a row frequency and a column
 frequency off the keypad), 100 ms of tone plus a 50 ms gap, hand-rolled G.711 mu-law
 encoding, sliced into 20 ms frames and sent as ordinary `media`. Amplitude is kept at 8000
 of full scale, because two summed sines clip easily and a clipped tone fails detection.
@@ -170,7 +170,7 @@ Each connected browser gets its own `asyncio.Queue` (depth 256). The audio relay
 
 A late-joining browser gets a `snapshot` message replaying the call so far, so the page is
 never blank. The frontend reconstructs streaming turns by searching *backwards* for the open
-partial — the rep can start talking while kiru is still streaming, which puts their bubble in
+partial — the rep can start talking while akira is still streaming, which puts their bubble in
 between.
 
 ### 4. Kill switch — `routes/calls.py`
@@ -223,7 +223,7 @@ session can be updated mid-call — which is how phase switching will work.
 
 ## Design decisions worth defending
 
-**Disclosure is built in at the prompt level and non-negotiable.** kiru identifies itself as
+**Disclosure is built in at the prompt level and non-negotiable.** akira identifies itself as
 an AI in its first turn. But the *phrasing* was tuned: "I'm an automated assistant calling on
 behalf of the account holder" is legal boilerplate that sounds like a robot reading a
 disclaimer. The prompt instead asks for a casual, in-passing heads-up — "quick heads up, I'm
