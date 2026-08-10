@@ -43,8 +43,10 @@ async def create_call(body: CreateCallRequest):
 
     session = state.create(to_number=body.to, goal=body.goal)
 
-    # Research runs here, before the call is placed -- never during it.
-    researched = await brief.research(body.goal) if body.goal else {"ok": False}
+    # Research runs here, before the call is placed -- never during it. It takes 45-75s,
+    # so it is skipped when a number is given explicitly: that path dials immediately.
+    needs_research = body.goal and not body.to
+    researched = await brief.research(body.goal) if needs_research else {"ok": False}
     session.brief = researched
 
     destination = body.to or (researched.get("phone") or "")

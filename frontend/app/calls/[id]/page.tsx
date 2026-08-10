@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { subscribe, hangup, type CallEvent } from "@/lib/ws";
 
-type Turn = { speaker: "kiru" | "rep"; text: string; partial?: boolean };
+type Turn = { speaker: "kiru" | "rep"; text: string; partial?: boolean; id?: string };
 type ToolEntry = { t: number; label: string; detail: string; tone: "tool" | "barge" | "info" };
 
 const PHASES = ["opening", "midgame", "endgame"] as const;
@@ -62,9 +62,24 @@ export default function CallPage() {
           });
           break;
 
-        case "rep_said":
-          if (e.text?.trim()) setTurns((prev) => [...prev, { speaker: "rep", text: e.text! }]);
+        // Slot reserved when they stopped talking, so their line stays in the order
+        // it was actually spoken rather than the order Whisper finished.
+        case "rep_pending":
+          setTurns((prev) => [...prev, { speaker: "rep", text: "", id: e.item_id, partial: true }]);
           break;
+
+        case "rep_said": {
+          const text = e.text?.trim();
+          setTurns((prev) => {
+            const i = prev.findIndex((t) => t.speaker === "rep" && t.partial && t.id === e.item_id);
+            if (i === -1) return text ? [...prev, { speaker: "rep", text }] : prev;
+            if (!text) return prev.filter((_, j) => j !== i); // silence: drop the slot
+            const next = [...prev];
+            next[i] = { speaker: "rep", text, id: e.item_id };
+            return next;
+          });
+          break;
+        }
 
         case "tool_call":
           setFeed((f) => [

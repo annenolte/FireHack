@@ -42,7 +42,9 @@ def build_session_update(instructions: str, voice: str = config.REALTIME_VOICE) 
                     # Without this the model still hears the caller, but
                     # conversation.item.input_audio_transcription.completed never fires
                     # and their half of the transcript stays empty.
-                    "transcription": {"model": "whisper-1"},
+                    # gpt-4o-transcribe is markedly better than whisper-1 on noisy
+                    # 8kHz phone audio, which is all we ever get here.
+                    "transcription": {"model": "gpt-4o-transcribe"},
                 },
                 "output": {
                     "format": {"type": "audio/pcmu"},

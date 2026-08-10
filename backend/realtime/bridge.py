@@ -21,6 +21,8 @@ log = logging.getLogger("kiru.bridge")
 
 # G.711 mu-law at 8kHz: 8 bytes per millisecond of audio.
 BYTES_PER_MS = 8
+# Twilio's own media frames are 20ms. Match them.
+FRAME_BYTES = BYTES_PER_MS * 20
 
 
 class Playback:
@@ -207,16 +209,22 @@ async def _openai_to_twilio(
             await _handle_barge_in(twilio_ws, realtime, call, stream_sid, playback)
 
         elif kind == "response.output_audio.delta":
-            # The only event that carries audio bytes. Forward immediately.
-            await twilio_ws.send_text(
-                json.dumps(
-                    {
-                        "event": "media",
-                        "streamSid": stream_sid,
-                        "media": {"payload": event["delta"]},
-                    }
+            # The only event that carries audio bytes. The model emits big chunks
+            # (~400ms); Twilio's own stream is 20ms frames. Sending blobs makes
+            # playback lumpy, so re-slice to frame size before forwarding.
+            audio = base64.b64decode(event["delta"])
+            for i in range(0, len(audio), FRAME_BYTES):
+                await twilio_ws.send_text(
+                    json.dumps(
+                        {
+                            "event": "media",
+                            "streamSid": stream_sid,
+                            "media": {
+                                "payload": base64.b64encode(audio[i : i + FRAME_BYTES]).decode()
+                            },
+                        }
+                    )
                 )
-            )
             playback.on_outbound_delta(event.get("item_id", ""), event["delta"])
             audio_frames += 1
 
@@ -230,10 +238,16 @@ async def _openai_to_twilio(
             log.info("kiru said: %s", text)
             call.log("agent_said", text=text)
 
+        elif kind == "input_audio_buffer.committed":
+            # Reserve the rep's place in the transcript NOW. Transcription completes
+            # asynchronously and often lands after kiru has already replied, which
+            # renders their line below the answer to it.
+            call.publish("rep_pending", item_id=event.get("item_id", ""))
+
         elif kind == "conversation.item.input_audio_transcription.completed":
             text = event.get("transcript", "")
             log.info("rep said: %s", text)
-            call.log("rep_said", text=text)
+            call.log("rep_said", text=text, item_id=event.get("item_id", ""))
 
         elif kind == "response.done":
             log.info("response done (%d audio deltas forwarded so far)", audio_frames)

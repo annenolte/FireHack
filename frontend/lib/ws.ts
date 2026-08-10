@@ -13,6 +13,7 @@ export type CallEvent = {
   reason?: string;
   audio_end_ms?: number;
   message?: string;
+  item_id?: string;
   call?: CallSnapshot;
 };
 
